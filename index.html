@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eddie 教育學院 | 開啟無限潛能</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 粒子背景 -->
+    <div id="particles-js"></div>
+
+    <!-- 導航欄 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">🧠</span>
+                <span class="logo-text">Eddie<span class="highlight">Academy</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">首頁</a></li>
+                <li><a href="#courses" class="nav-link">課程</a></li>
+                <li><a href="#features" class="nav-link">特色</a></li>
+                <li><a href="#testimonials" class="nav-link">學員心得</a></li>
+                <li><a href="#contact" class="nav-link">聯絡我們</a></li>
+            </ul>
+            <button class="cta-button nav-cta" onclick="scrollToSection('order')">
+                <span>立即報名</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 區域 -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🚀 限時優惠 - 首月課程 8 折</div>
+            <h1 class="hero-title">
+                <span class="line1">開啟孩子的</span>
+                <span class="line2 gradient-text">無限潛能</span>
+            </h1>
+            <p class="hero-description">
+                透過創新的教學方式，讓孩子愛上學習<br>
+                Scratch程式設計 × 大腦開發 × 數學思維
+            </p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary pulse" onclick="scrollToSection('courses')">
+                    <i class="fas fa-play-circle"></i>
+                    探索課程
+                </button>
+                <button class="btn btn-secondary" onclick="scrollToSection('order')">
+                    <i class="fas fa-calendar-check"></i>
+                    預約試聽
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" data-target="500">0</span>+
+                    <span class="stat-label">學員人數</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="98">0</span>%
+                    <span class="stat-label">滿意度</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="10">0</span>+
+                    <span class="stat-label">年教學經驗</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-cards">
+                <div class="float-card card-1">
+                    <i class="fas fa-code"></i>
+                    <span>Scratch</span>
+                </div>
+                <div class="float-card card-2">
+                    <i class="fas fa-brain"></i>
+                    <span>大腦開發</span>
+                </div>
+                <div class="float-card card-3">
+                    <i class="fas fa-calculator"></i>
+                    <span>數學</span>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="glow-circle"></div>
+                <div class="brain-animation">
+                    <svg viewBox="0 0 200 200" class="brain-svg">
+                        <defs>
+                            <linearGradient id="brainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#667eea"/>
+                                <stop offset="100%" style="stop-color:#764ba2"/>
+                            </linearGradient>
+                        </defs>
+                        <path class="brain-path" fill="url(#brainGradient)" d="M100,20 C140,20 170,50 170,90 C170,110 160,125 145,135 C150,145 150,160 140,175 C125,195 100,195 85,185 C70,195 45,195 35,175 C25,155 30,140 40,130 C25,120 15,100 25,75 C35,50 65,20 100,20 Z"/>
+                        <circle class="neuron n1" cx="60" cy="70" r="5"/>
+                        <circle class="neuron n2" cx="100" cy="50" r="5"/>
+                        <circle class="neuron n3" cx="140" cy="70" r="5"/>
+                        <circle class="neuron n4" cx="80" cy="110" r="5"/>
+                        <circle class="neuron n5" cx="120" cy="110" r="5"/>
+                        <circle class="neuron n6" cx="100" cy="150" r="5"/>
+                        <line class="synapse" x1="60" y1="70" x2="100" y2="50"/>
+                        <line class="synapse" x1="100" y1="50" x2="140" y2="70"/>
+                        <line class="synapse" x1="60" y1="70" x2="80" y2="110"/>
+                        <line class="synapse" x1="140" y1="70" x2="120" y2="110"/>
+                        <line class="synapse" x1="80" y1="110" x2="100" y2="150"/>
+                        <line class="synapse" x1="120" y1="110" x2="100" y2="150"/>
+                        <line class="synapse" x1="80" y1="110" x2="120" y2="110"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span>往下滑動</span>
+        </div>
+    </section>
+
+    <!-- 課程區域 -->
+    <section id="courses" class="courses">
+        <div class="section-header">
+            <span class="section-tag">精選課程</span>
+            <h2 class="section-title">探索我們的<span class="gradient-text">王牌課程</span></h2>
+            <p class="section-subtitle">每門課程都經過精心設計，讓學習變得有趣且有效</p>
+        </div>
+
+        <div class="courses-grid">
+            <!-- Scratch 課程 -->
+            <div class="course-card" data-aos="fade-up">
+                <div class="card-glow"></div>
+                <div class="card-icon scratch">
+                    <i class="fas fa-cat"></i>
+                </div>
+                <div class="card-badge">熱門</div>
+                <h3 class="card-title">Scratch 程式設計</h3>
+                <p class="card-description">
+                    透過視覺化積木程式，培養邏輯思維與創造力。
+                    從遊戲製作開始，讓孩子愛上程式設計！
+                </p>
+                <ul class="card-features">
+                    <li><i class="fas fa-check"></i> 遊戲化學習體驗</li>
+                    <li><i class="fas fa-check"></i> 培養運算思維</li>
+                    <li><i class="fas fa-check"></i> 創作專屬作品集</li>
+                    <li><i class="fas fa-check"></i> 銜接Python進階</li>
+                </ul>
+                <div class="card-footer">
+                    <div class="price">
+                        <span class="original">NT$ 6,000</span>
+                        <span class="current">NT$ 4,800</span>
+                        <span class="period">/8堂課</span>
+                    </div>
+                    <button class="btn-enroll" onclick="openOrderModal('Scratch 程式設計', 4800)">
+                        立即報名
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 大腦開發課程 -->
+            <div class="course-card featured" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-glow"></div>
+                <div class="featured-tag">
+                    <i class="fas fa-star"></i> 招牌課程
+                </div>
+                <div class="card-icon brain">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="card-badge">限額</div>
+                <h3 class="card-title">快速記憶大腦開發</h3>
+                <p class="card-description">
+                    獨家記憶術與全腦開發技巧，
+                    讓孩子記憶力提升300%，學習事半功倍！
+                </p>
+                <ul class="card-features">
+                    <li><i class="fas fa-check"></i> 圖像記憶法</li>
+                    <li><i class="fas fa-check"></i> 聯想記憶訓練</li>
+                    <li><i class="fas fa-check"></i> 專注力提升</li>
+                    <li><i class="fas fa-check"></i> 考試技巧傳授</li>
+                </ul>
+                <div class="card-footer">
+                    <div class="price">
+                        <span class="original">NT$ 8,000</span>
+                        <span class="current">NT$ 6,400</span>
+                        <span class="period">/10堂課</span>
+                    </div>
+                    <button class="btn-enroll" onclick="openOrderModal('快速記憶大腦開發', 6400)">
+                        立即報名
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 數學課程 -->
+            <div class="course-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-glow"></div>
+                <div class="card-icon math">
+                    <i class="fas fa-square-root-alt"></i>
+                </div>
+                <div class="card-badge">新課</div>
+                <h3 class="card-title">數學思維訓練</h3>
+                <p class="card-description">
+                    跳脫傳統教學，用生活情境理解數學。
+                    培養解題策略，讓數學成為孩子的強項！
+                </p>
+                <ul class="card-features">
+                    <li><i class="fas fa-check"></i> 概念圖解教學</li>
+                    <li><i class="fas fa-check"></i> 解題策略訓練</li>
+                    <li><i class="fas fa-check"></i> 生活數學應用</li>
+                    <li><i class="fas fa-check"></i> 個人化學習計畫</li>
+                </ul>
+                <div class="card-footer">
+                    <div class="price">
+                        <span class="original">NT$ 5,000</span>
+                        <span class="current">NT$ 4,000</span>
+                        <span class="period">/8堂課</span>
+                    </div>
+                    <button class="btn-enroll" onclick="openOrderModal('數學思維訓練', 4000)">
+                        立即報名
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 組合優惠 -->
+        <div class="combo-offer">
+            <div class="combo-content">
+                <div class="combo-icon">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <div class="combo-text">
+                    <h3>超值組合優惠</h3>
+                    <p>報名任兩門課程，第二門課再享 <span class="highlight">85折</span> 優惠！</p>
+                </div>
+                <button class="btn btn-combo" onclick="openOrderModal('組合課程優惠', 0)">
+                    <i class="fas fa-shopping-cart"></i>
+                    選購組合
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特色區域 -->
+    <section id="features" class="features">
+        <div class="section-header">
+            <span class="section-tag">為什麼選擇我們</span>
+            <h2 class="section-title">Eddie Academy 的<span class="gradient-text">獨特優勢</span></h2>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card" data-aos="zoom-in">
+                <div class="feature-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h3>專業師資</h3>
+                <p>擁有10年以上教學經驗，深諳學生心理與學習模式</p>
+            </div>
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>小班教學</h3>
+                <p>每班最多6人，確保每位學生都能得到充分關注</p>
+            </div>
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="feature-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h3>互動式教學</h3>
+                <p>遊戲化學習體驗，讓孩子在玩樂中自然吸收知識</p>
+            </div>
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>成效追蹤</h3>
+                <p>定期學習報告，讓家長清楚掌握孩子的進步軌跡</p>
+            </div>
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="400">
+                <div class="feature-icon">
+                    <i class="fas fa-laptop-house"></i>
+                </div>
+                <h3>彈性上課</h3>
+                <p>實體與線上課程可選，時間地點更彈性</p>
+            </div>
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="500">
+                <div class="feature-icon">
+                    <i class="fas fa-medal"></i>
+                </div>
+                <h3>成果展示</h3>
+                <p>定期舉辦成果發表會，建立孩子的自信與成就感</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 學員心得 -->
+    <section id="testimonials" class="testimonials">
+        <div class="section-header">
+            <span class="section-tag">真實回饋</span>
+            <h2 class="section-title">聽聽<span class="gradient-text">家長怎麼說</span></h2>
+        </div>
+
+        <div class="testimonials-slider">
+            <div class="testimonial-track">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        「兒子原本對數學很排斥，上了Eddie老師的課後，
+                        現在居然會主動要求做數學題目！老師真的很有一套！」
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="avatar">
+                            <span>王</span>
+                        </div>
+                        <div class="author-info">
+                            <span class="name">王媽媽</span>
+                            <span class="role">小四學生家長</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        「女兒學了Scratch之後，自己做了一個小遊戲送給我當生日禮物，
+                        真的超感動！謝謝Eddie老師啟發她的創造力！」
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="avatar">
+                            <span>林</span>
+                        </div>
+                        <div class="author-info">
+                            <span class="name">林爸爸</span>
+                            <span class="role">小三學生家長</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        「記憶課程太神奇了！孩子現在背單字、背課文都快很多，
+                        考試成績也明顯進步了，物超所值！」
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="avatar">
+                            <span>陳</span>
+                        </div>
+                        <div class="author-info">
+                            <span class="name">陳媽媽</span>
+                            <span class="role">小五學生家長</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 訂購區域 -->
+    <section id="order" class="order-section">
+        <div class="order-container">
+            <div class="order-info">
+                <span class="section-tag">立即行動</span>
+                <h2 class="section-title">預約<span class="gradient-text">免費試聽</span></h2>
+                <p class="order-description">
+                    填寫表單預約免費試聽課程，<br>
+                    我們將在24小時內與您聯繫！
+                </p>
+                <div class="contact-info">
+                                        <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>youcan689@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>台北市信義區</span>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/profile.php?id=100064000715053" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-line"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <form class="order-form" id="orderForm">
+                <div class="form-group">
+                    <label for="parentName">家長姓名 *</label>
+                    <input type="text" id="parentName" name="parentName" required placeholder="請輸入您的姓名">
+                </div>
+                <div class="form-group">
+                    <label for="childName">學生姓名 *</label>
+                    <input type="text" id="childName" name="childName" required placeholder="請輸入學生姓名">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="childAge">學生年齡 *</label>
+                        <select id="childAge" name="childAge" required>
+                            <option value="">請選擇</option>
+                            <option value="6-7">6-7歲</option>
+                            <option value="8-9">8-9歲</option>
+                            <option value="10-11">10-11歲</option>
+                            <option value="12+">12歲以上</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">聯絡電話 *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="0912-345-678">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="email">電子郵件</label>
+                    <input type="email" id="email" name="email" placeholder="example@email.com">
+                </div>
+                <div class="form-group">
+                    <label>感興趣的課程 *</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="courses" value="scratch">
+                            <span class="checkmark"></span>
+                            Scratch 程式設計
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="courses" value="brain">
+                            <span class="checkmark"></span>
+                            快速記憶大腦開發
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="courses" value="math">
+                            <span class="checkmark"></span>
+                            數學思維訓練
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="message">其他需求</label>
+                    <textarea id="message" name="message" rows="3" placeholder="請告訴我們您的特殊需求或問題..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-submit">
+                    <span>送出預約</span>
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="logo-icon">🧠</span>
+                <span class="logo-text">Eddie<span class="highlight">Academy</span></span>
+                <p>啟發潛能，創造無限可能</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>快速連結</h4>
+                    <a href="#courses">課程介紹</a>
+                    <a href="#features">教學特色</a>
+                    <a href="#testimonials">學員心得</a>
+                    <a href="#order">預約試聽</a>
+                </div>
+                <div class="footer-column">
+                    <h4>課程資訊</h4>
+                    <a href="#">Scratch 程式設計</a>
+                    <a href="#">快速記憶大腦開發</a>
+                    <a href="#">數學思維訓練</a>
+                    <a href="#">組合優惠方案</a>
+                </div>
+                <div class="footer-column">
+                    <h4>聯絡我們</h4>
+                                        <a href="mailto:youcan689@gmail.com">youcan689@gmail.com</a>
+                    <a href="#">台北市信義區</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Eddie Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 訂購彈窗 -->
+    <div class="modal" id="orderModal">
+        <div class="modal-overlay" onclick="closeOrderModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeOrderModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h3 id="modalTitle">課程訂購</h3>
+            </div>
+            <form class="modal-form" id="purchaseForm">
+                <div class="selected-course">
+                    <span class="course-label">已選課程：</span>
+                    <span class="course-name" id="selectedCourse"></span>
+                    <span class="course-price" id="selectedPrice"></span>
+                </div>
+                <div class="form-group">
+                    <label for="buyerName">訂購人姓名 *</label>
+                    <input type="text" id="buyerName" required placeholder="請輸入姓名">
+                </div>
+                <div class="form-group">
+                    <label for="buyerPhone">聯絡電話 *</label>
+                    <input type="tel" id="buyerPhone" required placeholder="0912-345-678">
+                </div>
+                <div class="form-group">
+                    <label for="buyerEmail">電子郵件 *</label>
+                    <input type="email" id="buyerEmail" required placeholder="example@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="studentName">學生姓名 *</label>
+                    <input type="text" id="studentName" required placeholder="請輸入學生姓名">
+                </div>
+                <div class="form-group">
+                    <label>付款方式</label>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="credit" checked>
+                            <span class="payment-card">
+                                <i class="fas fa-credit-card"></i>
+                                信用卡
+                            </span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="transfer">
+                            <span class="payment-card">
+                                <i class="fas fa-university"></i>
+                                銀行轉帳
+                            </span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="store">
+                            <span class="payment-card">
+                                <i class="fas fa-store"></i>
+                                現場付款
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-purchase">
+                    <i class="fas fa-lock"></i>
+                    確認訂購
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 成功提示 -->
+    <div class="toast" id="successToast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">訂購成功！我們將盡快與您聯繫</span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
