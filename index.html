@@ -1,589 +1,214 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eddie 教育學院 | 開啟無限潛能</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eddie老師的 Scratch 教室</title>
+<style>
+:root{--bg:#fffaf3;--surface:#fff;--text:#2b2a33;--muted:#6b6878;--brand:#e8590c;--brand2:#1c4fd8;--line:#eadfce;--chip:#fff1e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161c;--surface:#221f29;--text:#f3eee6;--muted:#a9a4b5;--brand:#ff8a4c;--brand2:#7fa2ff;--line:#38333f;--chip:#2e2a36}}
+:root[data-theme="dark"]{--bg:#17161c;--surface:#221f29;--text:#f3eee6;--muted:#a9a4b5;--brand:#ff8a4c;--brand2:#7fa2ff;--line:#38333f;--chip:#2e2a36}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--surface);border-bottom:1px solid var(--line);z-index:5}
+.bar{max-width:1080px;margin:auto;display:flex;align-items:center;gap:16px;padding:10px 20px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--brand2);margin-right:auto;text-decoration:none}
+nav a{color:var(--text);text-decoration:none;margin:0 8px;font-weight:600;font-size:15px}
+.cta{background:var(--brand2);color:#fff;border-radius:999px;padding:8px 18px;font-weight:700;text-decoration:none;font-size:14px}
+main{max-width:1080px;margin:auto;padding:0 20px 60px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:48px 0 28px}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.25;margin:0 0 12px}
+.hero h1 span{color:var(--brand)}
+.hero p{color:var(--muted);margin:0 0 18px}
+.stage{aspect-ratio:4/3;border-radius:20px;background:linear-gradient(#9ed8f5,#cfeebd 70%,#e8c87a);position:relative;overflow:hidden;border:1px solid var(--line)}
+.stage .a{position:absolute;font-size:34px;animation:fall 3s linear infinite}
+.stage .a:nth-child(2){left:20%;animation-delay:.8s}.stage .a:nth-child(3){left:50%;animation-delay:1.6s}.stage .a:nth-child(4){left:75%;animation-delay:2.2s}
+.stage .b{position:absolute;bottom:6%;font-size:48px;left:40%;animation:mv 4s ease-in-out infinite alternate}
+@keyframes fall{from{top:-12%}to{top:80%}}@keyframes mv{to{left:12%}}
+@media (prefers-reduced-motion:reduce){.stage *{animation:none!important}}
+h2{font-size:26px;margin:44px 0 6px}
+.sub{color:var(--muted);margin:0 0 16px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--text);border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer}
+.chip.on{background:var(--brand2);color:#fff;border-color:var(--brand2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:140px;display:grid;place-items:center;font-size:56px}
+.card .in{padding:14px 16px 18px}
+.tag{display:inline-block;background:var(--chip);color:var(--brand);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;margin-right:6px}
+.card h3{display:inline;font-size:17px;color:var(--brand2)}
+.card p{margin:8px 0 10px;font-size:14px;color:var(--muted)}
+.card a,.soon{font-weight:700;font-size:14px}
+.card a{color:var(--brand)}.soon{color:var(--muted)}
+.tut{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.ep{border-top:1px dashed var(--line);padding:18px 0}
+.ep:first-of-type{border-top:0}
+.ep h3{margin:0 0 4px;font-size:19px}
+.time{font-size:13px;color:var(--muted);font-weight:600}
+.say{background:var(--chip);border-left:4px solid var(--brand);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:14px}
+.sb{background:#f9f9f9;background-image:radial-gradient(#d4d8e0 1px,transparent 1px);background-size:16px 16px;border:1px solid #d9dde8;border-radius:12px;padding:14px;overflow-x:auto;margin:8px 0;color:#fff}
+.row{display:flex;width:max-content}
+.arm{width:18px;flex:none}
+.cp{height:14px;width:64px;border-radius:0 0 8px 8px;display:block}
+.b{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;color:#fff;font-weight:700;font-size:14px;white-space:nowrap;border-radius:4px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2);min-height:36px}
+.b.hat{border-radius:20px 20px 4px 4px;padding-top:12px;color:#3b2d00}
+.in{background:#fff;color:#333;border-radius:12px;padding:0 9px;min-width:26px;text-align:center}
+.rep{display:inline-flex;gap:5px;align-items:center;padding:1px 9px;border-radius:12px;color:#fff;border:1px solid rgba(0,0,0,.2);white-space:nowrap}
+.rep.bool{border-radius:0;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%);padding:2px 16px;border:0}
+.who{font-size:13px;font-weight:700;color:var(--brand2);margin-top:8px}
+.ed{display:grid;grid-template-columns:120px 1fr 1fr;grid-template-rows:auto auto;gap:10px;margin:10px 0 6px}
+.pn{border:3px solid #e03131;border-radius:8px;padding:8px;background:var(--surface);min-width:0}
+.pn>b{color:#e03131;font-size:14px;display:block;margin-bottom:6px}
+.pn.pal{grid-row:span 2}.pn.prog{grid-row:span 2}
+.pn .sb{margin:0;padding:8px}
+.pal i{display:block;font-style:normal;font-size:13px;margin:4px 0;font-weight:600}
+.pal i:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--d);margin-right:6px;vertical-align:-1px}
+.stg{aspect-ratio:4/3;border-radius:8px;background:linear-gradient(#9ed8f5,#cfeebd 70%,#e8c87a);display:flex;align-items:flex-end;justify-content:space-around;font-size:30px;padding:4px}
+.spr{display:flex;gap:8px;font-size:13px;text-align:center}.spr span{border:2px solid #4c97ff;border-radius:8px;padding:4px 10px;background:var(--chip)}
+@media(max-width:720px){.ed{grid-template-columns:1fr}.pn.pal,.pn.prog{grid-row:auto}}
+.e{color:#ffd54a}.m{color:#7fb4ff}.c{color:#ffa05a}.o{color:#7fe08a}.v{color:#ff9bd2}
+.yt{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.yt div{background:var(--chip);border-radius:12px;padding:12px 14px;font-size:14px}
+footer{text-align:center;color:var(--muted);padding:30px 0;font-size:14px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}nav{display:none}}
+</style>
 </head>
 <body>
-    <!-- 粒子背景 -->
-    <div id="particles-js"></div>
+<header><div class="bar"><a class="logo" href="#top">Eddie老師 Scratch 教室</a>
+<nav><a href="#games">課程規劃</a><a href="#tutorial">教學示範</a><a href="#yt">合作方案</a><a href="#about">關於老師</a></nav>
+<a class="cta ct" href="#about">洽談合作</a></div></header>
+<main id="top">
+<section class="hero"><div>
+<h1>跟 Eddie老師一起<br><span>用 Scratch 做出自己的遊戲</span></h1>
+<p>由現役資訊科技教師、具軟體工程師背景的 Eddie老師設計。以「一堂課做一個小遊戲」的方式，帶國中生從積木學會邏輯思考與解決問題。歡迎學校、補習班與教育機構洽談 Scratch 開課合作。</p>
+<a class="cta ct" href="#about">洽談合作</a> <a class="cta" style="background:transparent;color:var(--brand2);border:2px solid var(--brand2)" href="#tutorial">先看教學示範</a></div>
+<div class="stage" aria-hidden="true"><span class="a" style="left:10%">🍎</span><span class="a">🍎</span><span class="a">🍎</span><span class="a">🍎</span><span class="b">🧺</span></div></section>
 
-    <!-- 導航欄 -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo">
-                <span class="logo-icon">🧠</span>
-                <span class="logo-text">Eddie<span class="highlight">Academy</span></span>
-            </a>
-            <ul class="nav-links">
-                <li><a href="#home" class="nav-link active">首頁</a></li>
-                <li><a href="#courses" class="nav-link">課程</a></li>
-                <li><a href="#features" class="nav-link">特色</a></li>
-                <li><a href="#testimonials" class="nav-link">學員心得</a></li>
-                <li><a href="#contact" class="nav-link">聯絡我們</a></li>
-            </ul>
-            <button class="cta-button nav-cta" onclick="scrollToSection('order')">
-                <span>立即報名</span>
-                <i class="fas fa-arrow-right"></i>
-            </button>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
+<section id="games"><h2>課程規劃</h2><p class="sub">由入門到進階的六個單元，逐步建立事件、迴圈、判斷、變數與分身等核心概念。接蘋果單元已有完整教材，其餘單元可依合作需求優先開發。</p>
+<div class="chips" id="chips"><button class="chip on" data-l="all">全部顯示</button><button class="chip" data-l="1">⭐ 入門</button><button class="chip" data-l="2">⭐⭐ 基礎</button><button class="chip" data-l="3">⭐⭐⭐ 進階</button></div>
+<div class="grid" id="grid"></div></section>
 
-    <!-- Hero 區域 -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <div class="hero-badge">🚀 限時優惠 - 首月課程 8 折</div>
-            <h1 class="hero-title">
-                <span class="line1">開啟孩子的</span>
-                <span class="line2 gradient-text">無限潛能</span>
-            </h1>
-            <p class="hero-description">
-                透過創新的教學方式，讓孩子愛上學習<br>
-                Scratch程式設計 × 大腦開發 × 數學思維
-            </p>
-            <div class="hero-buttons">
-                <button class="btn btn-primary pulse" onclick="scrollToSection('courses')">
-                    <i class="fas fa-play-circle"></i>
-                    探索課程
-                </button>
-                <button class="btn btn-secondary" onclick="scrollToSection('order')">
-                    <i class="fas fa-calendar-check"></i>
-                    預約試聽
-                </button>
-            </div>
-            <div class="hero-stats">
-                <div class="stat">
-                    <span class="stat-number" data-target="500">0</span>+
-                    <span class="stat-label">學員人數</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number" data-target="98">0</span>%
-                    <span class="stat-label">滿意度</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number" data-target="10">0</span>+
-                    <span class="stat-label">年教學經驗</span>
-                </div>
-            </div>
-        </div>
-        <div class="hero-visual">
-            <div class="floating-cards">
-                <div class="float-card card-1">
-                    <i class="fas fa-code"></i>
-                    <span>Scratch</span>
-                </div>
-                <div class="float-card card-2">
-                    <i class="fas fa-brain"></i>
-                    <span>大腦開發</span>
-                </div>
-                <div class="float-card card-3">
-                    <i class="fas fa-calculator"></i>
-                    <span>數學</span>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="glow-circle"></div>
-                <div class="brain-animation">
-                    <svg viewBox="0 0 200 200" class="brain-svg">
-                        <defs>
-                            <linearGradient id="brainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" style="stop-color:#667eea"/>
-                                <stop offset="100%" style="stop-color:#764ba2"/>
-                            </linearGradient>
-                        </defs>
-                        <path class="brain-path" fill="url(#brainGradient)" d="M100,20 C140,20 170,50 170,90 C170,110 160,125 145,135 C150,145 150,160 140,175 C125,195 100,195 85,185 C70,195 45,195 35,175 C25,155 30,140 40,130 C25,120 15,100 25,75 C35,50 65,20 100,20 Z"/>
-                        <circle class="neuron n1" cx="60" cy="70" r="5"/>
-                        <circle class="neuron n2" cx="100" cy="50" r="5"/>
-                        <circle class="neuron n3" cx="140" cy="70" r="5"/>
-                        <circle class="neuron n4" cx="80" cy="110" r="5"/>
-                        <circle class="neuron n5" cx="120" cy="110" r="5"/>
-                        <circle class="neuron n6" cx="100" cy="150" r="5"/>
-                        <line class="synapse" x1="60" y1="70" x2="100" y2="50"/>
-                        <line class="synapse" x1="100" y1="50" x2="140" y2="70"/>
-                        <line class="synapse" x1="60" y1="70" x2="80" y2="110"/>
-                        <line class="synapse" x1="140" y1="70" x2="120" y2="110"/>
-                        <line class="synapse" x1="80" y1="110" x2="100" y2="150"/>
-                        <line class="synapse" x1="120" y1="110" x2="100" y2="150"/>
-                        <line class="synapse" x1="80" y1="110" x2="120" y2="110"/>
-                    </svg>
-                </div>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <div class="mouse">
-                <div class="wheel"></div>
-            </div>
-            <span>往下滑動</span>
-        </div>
-    </section>
+<section id="tutorial"><h2>🍎 接蘋果小遊戲教學</h2><p class="sub">完整教材示範：共 5 單元，每單元約 3～5 分鐘。每單元含畫面積木、教學重點與課堂小挑戰，老師與學生都能照著做。</p>
+<div class="tut">
 
-    <!-- 課程區域 -->
-    <section id="courses" class="courses">
-        <div class="section-header">
-            <span class="section-tag">精選課程</span>
-            <h2 class="section-title">探索我們的<span class="gradient-text">王牌課程</span></h2>
-            <p class="section-subtitle">每門課程都經過精心設計，讓學習變得有趣且有效</p>
-        </div>
+<div class="ep"><h3>先認識 Scratch 畫面（四個區域）</h3><div class="time">⏱ 約 2 分鐘・開場先帶學生看一遍</div>
+<div class="ed">
+<div class="pn pal"><b>① 積木區</b><div class="pal"><i style="--d:#4c97ff">動作</i><i style="--d:#9966ff">外觀</i><i style="--d:#cf63cf">音效</i><i style="--d:#ffbf00">事件</i><i style="--d:#ffab19">控制</i><i style="--d:#5cb1d6">偵測</i><i style="--d:#59c059">運算</i><i style="--d:#ff8c1a">變數</i></div></div>
+<div class="pn prog"><b>② 程式區（放積木的地方）</b><div class="sb">
+e|當 🚩 被點擊
+c+|重複 [10] 次
+  m|移動 [10] 點
+  l|說 [哈囉！] 持續 [2] 秒
+</div></div>
+<div class="pn"><b>③ 舞台區（成果發表）</b><div class="stg"><span>🍎</span><span>🧺</span></div></div>
+<div class="pn"><b>④ 角色／背景區</b><div class="spr"><span>🧺<br>籃子</span><span>🍎<br>蘋果</span></div></div>
+</div>
+<div class="say">🎙 「左邊挑積木，拖到中間組合，右上角看成果，右下角管理角色。積木顏色對應分類，找不到積木先看顏色！」</div></div>
 
-        <div class="courses-grid">
-            <!-- Scratch 課程 -->
-            <div class="course-card" data-aos="fade-up">
-                <div class="card-glow"></div>
-                <div class="card-icon scratch">
-                    <i class="fas fa-cat"></i>
-                </div>
-                <div class="card-badge">熱門</div>
-                <h3 class="card-title">Scratch 程式設計</h3>
-                <p class="card-description">
-                    透過視覺化積木程式，培養邏輯思維與創造力。
-                    從遊戲製作開始，讓孩子愛上程式設計！
-                </p>
-                <ul class="card-features">
-                    <li><i class="fas fa-check"></i> 遊戲化學習體驗</li>
-                    <li><i class="fas fa-check"></i> 培養運算思維</li>
-                    <li><i class="fas fa-check"></i> 創作專屬作品集</li>
-                    <li><i class="fas fa-check"></i> 銜接Python進階</li>
-                </ul>
-                <div class="card-footer">
-                    <div class="price">
-                        <span class="original">NT$ 6,000</span>
-                        <span class="current">NT$ 4,800</span>
-                        <span class="period">/8堂課</span>
-                    </div>
-                    <button class="btn-enroll" onclick="openOrderModal('Scratch 程式設計', 4800)">
-                        立即報名
-                        <i class="fas fa-arrow-right"></i>
-                    </button>
-                </div>
-            </div>
+<div class="ep"><h3>第 1 集　準備角色與變數</h3><div class="time">⏱ 約 3 分鐘</div>
+<div class="say">🎙 「大家好，我是 Eddie老師。今天要做一個接蘋果遊戲，做完你就能分享給同學玩！」</div>
+<ol><li>刪除預設小貓，從角色庫新增 <b>Bowl（碗）或 Bucket（桶）</b>，改名為「籃子」</li>
+<li>新增角色 <b>Apple</b>，改名為「蘋果」，縮小到約 50%</li>
+<li>背景庫挑一張喜歡的（例：Savanna）</li>
+<li>變數 → 建立「<b>分數</b>」「<b>生命</b>」，選「適用於所有角色」</li></ol></div>
 
-            <!-- 大腦開發課程 -->
-            <div class="course-card featured" data-aos="fade-up" data-aos-delay="100">
-                <div class="card-glow"></div>
-                <div class="featured-tag">
-                    <i class="fas fa-star"></i> 招牌課程
-                </div>
-                <div class="card-icon brain">
-                    <i class="fas fa-brain"></i>
-                </div>
-                <div class="card-badge">限額</div>
-                <h3 class="card-title">快速記憶大腦開發</h3>
-                <p class="card-description">
-                    獨家記憶術與全腦開發技巧，
-                    讓孩子記憶力提升300%，學習事半功倍！
-                </p>
-                <ul class="card-features">
-                    <li><i class="fas fa-check"></i> 圖像記憶法</li>
-                    <li><i class="fas fa-check"></i> 聯想記憶訓練</li>
-                    <li><i class="fas fa-check"></i> 專注力提升</li>
-                    <li><i class="fas fa-check"></i> 考試技巧傳授</li>
-                </ul>
-                <div class="card-footer">
-                    <div class="price">
-                        <span class="original">NT$ 8,000</span>
-                        <span class="current">NT$ 6,400</span>
-                        <span class="period">/10堂課</span>
-                    </div>
-                    <button class="btn-enroll" onclick="openOrderModal('快速記憶大腦開發', 6400)">
-                        立即報名
-                        <i class="fas fa-arrow-right"></i>
-                    </button>
-                </div>
-            </div>
+<div class="ep"><h3>第 2 集　讓籃子左右移動</h3><div class="time">⏱ 約 4 分鐘</div>
+<div class="say">🎙 「forever 是永遠重複，if 是如果，兩個組合起來，電腦就會一直偵測你有沒有按鍵。」</div>
+<div class="who">📍 選取角色：籃子</div><div class="sb">
+e|當 🚩 被點擊
+m|移到 x: [0] y: [-130]
+c+|重複無限次
+  c+|如果 {s<:按下 [右移鍵] 鍵？} 那麼
+    m|x 改變 [10]
+  c+|如果 {s<:按下 [左移鍵] 鍵？} 那麼
+    m|x 改變 [-10]
+</div>
+<div class="say">💡 小挑戰：把 10 改成 15，籃子會怎樣？（速度變快）　進階：改用「x 設為 滑鼠的 x 座標」</div></div>
 
-            <!-- 數學課程 -->
-            <div class="course-card" data-aos="fade-up" data-aos-delay="200">
-                <div class="card-glow"></div>
-                <div class="card-icon math">
-                    <i class="fas fa-square-root-alt"></i>
-                </div>
-                <div class="card-badge">新課</div>
-                <h3 class="card-title">數學思維訓練</h3>
-                <p class="card-description">
-                    跳脫傳統教學，用生活情境理解數學。
-                    培養解題策略，讓數學成為孩子的強項！
-                </p>
-                <ul class="card-features">
-                    <li><i class="fas fa-check"></i> 概念圖解教學</li>
-                    <li><i class="fas fa-check"></i> 解題策略訓練</li>
-                    <li><i class="fas fa-check"></i> 生活數學應用</li>
-                    <li><i class="fas fa-check"></i> 個人化學習計畫</li>
-                </ul>
-                <div class="card-footer">
-                    <div class="price">
-                        <span class="original">NT$ 5,000</span>
-                        <span class="current">NT$ 4,000</span>
-                        <span class="period">/8堂課</span>
-                    </div>
-                    <button class="btn-enroll" onclick="openOrderModal('數學思維訓練', 4000)">
-                        立即報名
-                        <i class="fas fa-arrow-right"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
+<div class="ep"><h3>第 3 集　蘋果從天上掉下來</h3><div class="time">⏱ 約 5 分鐘</div>
+<div class="say">🎙 「蘋果每次都從隨機位置出發，這就是遊戲好玩的地方，每次都不一樣！」</div>
+<div class="who">📍 選取角色：蘋果</div><div class="sb">
+e|當 🚩 被點擊
+v|將 [分數] 設為 [0]
+v|將 [生命] 設為 [3]
+c+|重複無限次
+  m|移到 x: {g:在 [-200] 到 [200] 間隨機選一個數} y: [170]
+  c+|重複直到 {g<:{s<:碰到 [籃子] ？} 或 {g<:{m:y 座標} &lt; [-160]}}
+    m|y 改變 [-6]
+</div></div>
 
-        <!-- 組合優惠 -->
-        <div class="combo-offer">
-            <div class="combo-content">
-                <div class="combo-icon">
-                    <i class="fas fa-gift"></i>
-                </div>
-                <div class="combo-text">
-                    <h3>超值組合優惠</h3>
-                    <p>報名任兩門課程，第二門課再享 <span class="highlight">85折</span> 優惠！</p>
-                </div>
-                <button class="btn btn-combo" onclick="openOrderModal('組合課程優惠', 0)">
-                    <i class="fas fa-shopping-cart"></i>
-                    選購組合
-                </button>
-            </div>
-        </div>
-    </section>
+<div class="ep"><h3>第 4 集　計分與扣生命</h3><div class="time">⏱ 約 4 分鐘</div>
+<div class="say">🎙 「接到加一分，漏掉扣一條命。判斷是『接到』還是『漏掉』，用 if else 就對了！」</div>
+<div class="who">📍 選取角色：蘋果（完整程式，新增的是下半部「如果…否則」）</div><div class="sb">
+e|當 🚩 被點擊
+v|將 [分數] 設為 [0]
+v|將 [生命] 設為 [3]
+c+|重複無限次
+  m|移到 x: {g:在 [-200] 到 [200] 間隨機選一個數} y: [170]
+  c+|重複直到 {g<:{s<:碰到 [籃子] ？} 或 {g<:{m:y 座標} &lt; [-160]}}
+    m|y 改變 [-6]
+  c+|如果 {s<:碰到 [籃子] ？} 那麼
+    v|將 [分數] 改變 [1]
+  c~|否則
+    v|將 [生命] 改變 [-1]
+</div></div>
 
-    <!-- 特色區域 -->
-    <section id="features" class="features">
-        <div class="section-header">
-            <span class="section-tag">為什麼選擇我們</span>
-            <h2 class="section-title">Eddie Academy 的<span class="gradient-text">獨特優勢</span></h2>
-        </div>
+<div class="ep"><h3>第 5 集　遊戲結束與升級玩法</h3><div class="time">⏱ 約 4 分鐘</div>
+<div class="say">🎙 「生命歸零就 Game Over，最後我們再讓蘋果越掉越快，難度就升級了！」</div>
+<div class="who">① 遊戲結束：接在「重複無限次」最下面</div><div class="sb">
+c+|如果 {g<:{v:生命} = [0]} 那麼
+  l|說 {g:結合 [遊戲結束！分數：] {v:分數}} 持續 [2] 秒
+  c|停止 [全部]
+</div>
+<div class="who">② 加速升級：先新增變數「速度」，開始時 將 速度 設為 6，再改兩處</div><div class="sb">
+m|y 改變 {g:[0] - {v:速度}}
+c+|如果 {s<:碰到 [籃子] ？} 那麼
+  v|將 [分數] 改變 [1]
+  v|將 [速度] 改變 [0.5]
+</div>
+<div class="say">🏆 作業：加入「金蘋果」＝ +5 分，或「壞蘋果」＝ -1 命，上傳作品到 Scratch 並分享連結給老師！</div></div>
+</div></section>
 
-        <div class="features-grid">
-            <div class="feature-card" data-aos="zoom-in">
-                <div class="feature-icon">
-                    <i class="fas fa-user-graduate"></i>
-                </div>
-                <h3>專業師資</h3>
-                <p>擁有10年以上教學經驗，深諳學生心理與學習模式</p>
-            </div>
-            <div class="feature-card" data-aos="zoom-in" data-aos-delay="100">
-                <div class="feature-icon">
-                    <i class="fas fa-users"></i>
-                </div>
-                <h3>小班教學</h3>
-                <p>每班最多6人，確保每位學生都能得到充分關注</p>
-            </div>
-            <div class="feature-card" data-aos="zoom-in" data-aos-delay="200">
-                <div class="feature-icon">
-                    <i class="fas fa-gamepad"></i>
-                </div>
-                <h3>互動式教學</h3>
-                <p>遊戲化學習體驗，讓孩子在玩樂中自然吸收知識</p>
-            </div>
-            <div class="feature-card" data-aos="zoom-in" data-aos-delay="300">
-                <div class="feature-icon">
-                    <i class="fas fa-chart-line"></i>
-                </div>
-                <h3>成效追蹤</h3>
-                <p>定期學習報告，讓家長清楚掌握孩子的進步軌跡</p>
-            </div>
-            <div class="feature-card" data-aos="zoom-in" data-aos-delay="400">
-                <div class="feature-icon">
-                    <i class="fas fa-laptop-house"></i>
-                </div>
-                <h3>彈性上課</h3>
-                <p>實體與線上課程可選，時間地點更彈性</p>
-            </div>
-            <div class="feature-card" data-aos="zoom-in" data-aos-delay="500">
-                <div class="feature-icon">
-                    <i class="fas fa-medal"></i>
-                </div>
-                <h3>成果展示</h3>
-                <p>定期舉辦成果發表會，建立孩子的自信與成就感</p>
-            </div>
-        </div>
-    </section>
+<section id="yt"><h2>合作方案</h2><p class="sub">內容與時數可依貴單位的學生年級、課程時間與預算調整。</p>
+<div class="yt">
+<div><b>學校社團／營隊</b><br>以接蘋果等單元式課程帶學生完成可玩、可分享的作品，適合資訊課延伸或寒暑假營隊。</div>
+<div><b>補習班／教育機構</b><br>提供完整教材、教學流程與進階加分項目，機構可直接開班，或由 Eddie老師親自授課。</div>
+<div><b>教材與學習單</b><br>附積木圖解、教學重點、闖關學習單；學生以線上表單繳交作品檔、程式截圖與學習心得，老師批閱省時。</div>
+</div>
+<h2 style="font-size:20px;margin-top:28px">合作流程</h2>
+<ol><li><b>需求討論：</b>了解對象、人數、時段與期待成果</li><li><b>試教或教材示範：</b>讓您先看到教學品質</li><li><b>確認方案與排課：</b>簽訂內容後開課</li></ol>
+</section>
 
-    <!-- 學員心得 -->
-    <section id="testimonials" class="testimonials">
-        <div class="section-header">
-            <span class="section-tag">真實回饋</span>
-            <h2 class="section-title">聽聽<span class="gradient-text">家長怎麼說</span></h2>
-        </div>
-
-        <div class="testimonials-slider">
-            <div class="testimonial-track">
-                <div class="testimonial-card">
-                    <div class="stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p class="testimonial-text">
-                        「兒子原本對數學很排斥，上了Eddie老師的課後，
-                        現在居然會主動要求做數學題目！老師真的很有一套！」
-                    </p>
-                    <div class="testimonial-author">
-                        <div class="avatar">
-                            <span>王</span>
-                        </div>
-                        <div class="author-info">
-                            <span class="name">王媽媽</span>
-                            <span class="role">小四學生家長</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p class="testimonial-text">
-                        「女兒學了Scratch之後，自己做了一個小遊戲送給我當生日禮物，
-                        真的超感動！謝謝Eddie老師啟發她的創造力！」
-                    </p>
-                    <div class="testimonial-author">
-                        <div class="avatar">
-                            <span>林</span>
-                        </div>
-                        <div class="author-info">
-                            <span class="name">林爸爸</span>
-                            <span class="role">小三學生家長</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p class="testimonial-text">
-                        「記憶課程太神奇了！孩子現在背單字、背課文都快很多，
-                        考試成績也明顯進步了，物超所值！」
-                    </p>
-                    <div class="testimonial-author">
-                        <div class="avatar">
-                            <span>陳</span>
-                        </div>
-                        <div class="author-info">
-                            <span class="name">陳媽媽</span>
-                            <span class="role">小五學生家長</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 訂購區域 -->
-    <section id="order" class="order-section">
-        <div class="order-container">
-            <div class="order-info">
-                <span class="section-tag">立即行動</span>
-                <h2 class="section-title">預約<span class="gradient-text">免費試聽</span></h2>
-                <p class="order-description">
-                    填寫表單預約免費試聽課程，<br>
-                    我們將在24小時內與您聯繫！
-                </p>
-                <div class="contact-info">
-                                        <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <span>youcan689@gmail.com</span>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>台北市信義區</span>
-                    </div>
-                </div>
-                <div class="social-links">
-                    <a href="https://www.facebook.com/profile.php?id=100064000715053" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
-                    <a href="#" class="social-link"><i class="fab fa-line"></i></a>
-                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
-                </div>
-            </div>
-
-            <form class="order-form" id="orderForm">
-                <div class="form-group">
-                    <label for="parentName">家長姓名 *</label>
-                    <input type="text" id="parentName" name="parentName" required placeholder="請輸入您的姓名">
-                </div>
-                <div class="form-group">
-                    <label for="childName">學生姓名 *</label>
-                    <input type="text" id="childName" name="childName" required placeholder="請輸入學生姓名">
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="childAge">學生年齡 *</label>
-                        <select id="childAge" name="childAge" required>
-                            <option value="">請選擇</option>
-                            <option value="6-7">6-7歲</option>
-                            <option value="8-9">8-9歲</option>
-                            <option value="10-11">10-11歲</option>
-                            <option value="12+">12歲以上</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="phone">聯絡電話 *</label>
-                        <input type="tel" id="phone" name="phone" required placeholder="0912-345-678">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="email">電子郵件</label>
-                    <input type="email" id="email" name="email" placeholder="example@email.com">
-                </div>
-                <div class="form-group">
-                    <label>感興趣的課程 *</label>
-                    <div class="checkbox-group">
-                        <label class="checkbox-label">
-                            <input type="checkbox" name="courses" value="scratch">
-                            <span class="checkmark"></span>
-                            Scratch 程式設計
-                        </label>
-                        <label class="checkbox-label">
-                            <input type="checkbox" name="courses" value="brain">
-                            <span class="checkmark"></span>
-                            快速記憶大腦開發
-                        </label>
-                        <label class="checkbox-label">
-                            <input type="checkbox" name="courses" value="math">
-                            <span class="checkmark"></span>
-                            數學思維訓練
-                        </label>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="message">其他需求</label>
-                    <textarea id="message" name="message" rows="3" placeholder="請告訴我們您的特殊需求或問題..."></textarea>
-                </div>
-                <button type="submit" class="btn btn-submit">
-                    <span>送出預約</span>
-                    <i class="fas fa-paper-plane"></i>
-                </button>
-            </form>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <span class="logo-icon">🧠</span>
-                <span class="logo-text">Eddie<span class="highlight">Academy</span></span>
-                <p>啟發潛能，創造無限可能</p>
-            </div>
-            <div class="footer-links">
-                <div class="footer-column">
-                    <h4>快速連結</h4>
-                    <a href="#courses">課程介紹</a>
-                    <a href="#features">教學特色</a>
-                    <a href="#testimonials">學員心得</a>
-                    <a href="#order">預約試聽</a>
-                </div>
-                <div class="footer-column">
-                    <h4>課程資訊</h4>
-                    <a href="#">Scratch 程式設計</a>
-                    <a href="#">快速記憶大腦開發</a>
-                    <a href="#">數學思維訓練</a>
-                    <a href="#">組合優惠方案</a>
-                </div>
-                <div class="footer-column">
-                    <h4>聯絡我們</h4>
-                                        <a href="mailto:youcan689@gmail.com">youcan689@gmail.com</a>
-                    <a href="#">台北市信義區</a>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2024 Eddie Academy. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <!-- 訂購彈窗 -->
-    <div class="modal" id="orderModal">
-        <div class="modal-overlay" onclick="closeOrderModal()"></div>
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeOrderModal()">
-                <i class="fas fa-times"></i>
-            </button>
-            <div class="modal-header">
-                <div class="modal-icon">
-                    <i class="fas fa-shopping-cart"></i>
-                </div>
-                <h3 id="modalTitle">課程訂購</h3>
-            </div>
-            <form class="modal-form" id="purchaseForm">
-                <div class="selected-course">
-                    <span class="course-label">已選課程：</span>
-                    <span class="course-name" id="selectedCourse"></span>
-                    <span class="course-price" id="selectedPrice"></span>
-                </div>
-                <div class="form-group">
-                    <label for="buyerName">訂購人姓名 *</label>
-                    <input type="text" id="buyerName" required placeholder="請輸入姓名">
-                </div>
-                <div class="form-group">
-                    <label for="buyerPhone">聯絡電話 *</label>
-                    <input type="tel" id="buyerPhone" required placeholder="0912-345-678">
-                </div>
-                <div class="form-group">
-                    <label for="buyerEmail">電子郵件 *</label>
-                    <input type="email" id="buyerEmail" required placeholder="example@email.com">
-                </div>
-                <div class="form-group">
-                    <label for="studentName">學生姓名 *</label>
-                    <input type="text" id="studentName" required placeholder="請輸入學生姓名">
-                </div>
-                <div class="form-group">
-                    <label>付款方式</label>
-                    <div class="payment-options">
-                        <label class="payment-option">
-                            <input type="radio" name="payment" value="credit" checked>
-                            <span class="payment-card">
-                                <i class="fas fa-credit-card"></i>
-                                信用卡
-                            </span>
-                        </label>
-                        <label class="payment-option">
-                            <input type="radio" name="payment" value="transfer">
-                            <span class="payment-card">
-                                <i class="fas fa-university"></i>
-                                銀行轉帳
-                            </span>
-                        </label>
-                        <label class="payment-option">
-                            <input type="radio" name="payment" value="store">
-                            <span class="payment-card">
-                                <i class="fas fa-store"></i>
-                                現場付款
-                            </span>
-                        </label>
-                    </div>
-                </div>
-                <button type="submit" class="btn btn-purchase">
-                    <i class="fas fa-lock"></i>
-                    確認訂購
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- 成功提示 -->
-    <div class="toast" id="successToast">
-        <i class="fas fa-check-circle"></i>
-        <span id="toastMessage">訂購成功！我們將盡快與您聯繫</span>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script src="script.js"></script>
+<section id="about"><h2>關於 Eddie老師</h2>
+<div class="tut">現役國中資訊科技教師，具軟體工程師背景。專注 Scratch 圖形化程式教學，把實際寫程式時的拆解與除錯思維，轉成國中生聽得懂的步驟。<br><br><b>洽談 Scratch 開課合作</b><br><a class="cta" href="mailto:youcan689@gmail.com">Email 聯絡</a> <a class="cta" href="https://line.me/ti/p/~teachermath" target="_blank" rel="noopener">LINE 聯絡</a><br><br>Email:youcan689@gmail.com　LINE ID:teachermath</div></section>
+</main>
+<footer>© 2026 Eddie老師的 Scratch 教室</footer>
+<script>
+const G=[["🍎","接蘋果小遊戲",1,"用方向鍵控制籃子，接住掉落的蘋果得分，漏接扣生命，生命歸零遊戲結束。","#tutorial","#ffd9d0"],
+["🐱","貓咪追老鼠動畫",1,"貓咪會朝老鼠方向追趕，碰到邊緣自動反彈，學習方向、移動與重複。",null,"#d8e8ff"],
+["🔨","打地鼠遊戲",2,"地鼠隨機冒出，點到得分，學習隨機數、等待與角色點擊事件。",null,"#e7dcc8"],
+["🧱","彈跳球打磚塊",2,"球碰到板子反彈，打掉磚塊得分，學習碰撞偵測與複製角色。",null,"#e1d6ff"],
+["🚀","太空射擊",3,"滑鼠控制太空船發射子彈，敵機隨機出現，學習分身與難度設計。",null,"#cfe9ff"],
+["🧩","迷宮闖關",3,"用方向鍵走迷宮，碰到牆壁回到起點，多關卡切換，學習廣播與背景切換。",null,"#d4f1d8"]];
+const L={1:"入門",2:"基礎",3:"進階"},grid=document.getElementById("grid");
+function draw(f){grid.innerHTML=G.filter(g=>f==="all"||g[2]==f).map(g=>`<div class="card"><div class="thumb" style="background:${g[5]}">${g[0]}</div><div class="in"><span class="tag">⭐ ${L[g[2]]}</span><h3>${g[1]}</h3><p>${g[3]}</p>${g[4]?`<a href="${g[4]}">看教學 →</a>`:`<span class="soon">規劃單元</span>`}</div></div>`).join("")}
+draw("all");
+// 把你的 Google 表單、LINE 或 Email 連結貼在引號內(例如 "mailto:you@example.com")
+const CONTACT_URL="";
+document.querySelectorAll('.ct').forEach(function(a){if(CONTACT_URL){a.href=CONTACT_URL}else if(a.id==='cb'){a.textContent='聯絡方式即將開放';a.onclick=function(e){e.preventDefault()}}});
+const C={e:'#ffbf00',m:'#4c97ff',c:'#ffab19',v:'#ff8c1a',l:'#9966ff',s:'#5cb1d6',g:'#59c059'};
+function sb(t){const esc=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');let out='',st=[];
+const strips=n=>st.slice(0,n).map(c=>`<i class="arm" style="background:${c}"></i>`).join('');
+const row=(n,h)=>`<div class="row">${strips(n)}${h}</div>`;
+const cap=n=>row(n,`<i class="cp" style="background:${st[n]}"></i>`);
+const fx=s=>{s=s.replace(/\[([^\]]*)\]/g,'<span class="in">$1</span>');let p;do{p=s;s=s.replace(/\{(\w)(&lt;)?:([^{}]*)\}/g,(_,k,b,x)=>`<span class="rep${b?' bool':''}" style="background:${C[k]}">${x}</span>`)}while(s!==p);return s};
+esc.split('\n').filter(l=>l.trim()).forEach(l=>{const n=l.match(/^ */)[0].length/2;const m=l.trim().match(/^(\w)([+~]?)\|(.*)$/);if(!m)return;const[,k,f,x]=m;const keep=f==='~'?n+1:n;
+while(st.length>keep){out+=cap(st.length-1);st.pop()}
+out+=row(n,`<span class="b${k==='e'?' hat':''}" style="background:${C[k]}">${fx(x)}</span>`);if(f==='+')st.push(C[k])});
+while(st.length){out+=cap(st.length-1);st.pop()}return out}
+document.querySelectorAll('.sb').forEach(e=>{e.innerHTML=sb(e.textContent)});
+document.getElementById("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));b.classList.add("on");draw(b.dataset.l)};
+</script>
 </body>
 </html>
